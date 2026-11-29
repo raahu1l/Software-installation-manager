@@ -1,183 +1,127 @@
-# SoftManager
+<div align="center">
 
-A desktop-based **Software Inventory Management System** developed using **Java Swing**, **JDBC**, and **MySQL**. The application enables users to manage software installations across multiple systems through a modern interface with inventory management, version tracking, and activity monitoring.
+# 💻 SoftManager
 
----
+**A desktop app to track software installed across multiple systems**
 
-## Features
+[![Java](https://img.shields.io/badge/Java-Swing-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://www.java.com/)
+[![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![JDBC](https://img.shields.io/badge/JDBC-Connectivity-007396?style=for-the-badge&logo=openjdk&logoColor=white)](https://docs.oracle.com/javase/tutorial/jdbc/)
 
-- 🔐 User Authentication (Login & Registration)
-- 📦 Software Inventory Management
-- ➕ Add, Update and Delete Software
-- 🔍 Real-time Search
-- 💻 Device-wise Software View
-- 📌 Pin Important Software
-- 📝 Developer Notes
-- 📋 Software Details Dialog
-- 🕒 Version History Tracking
-- 📊 Activity Logs
-- 📈 Dashboard Analytics
-- 📤 Export Inventory to CSV
+</div>
 
 ---
 
-## Tech Stack
+## 📖 Description
+SoftManager is a Software Inventory Management System built with Java Swing, JDBC, and MySQL. It lets users record software across multiple systems, track version changes, and monitor activity from one desktop interface.
 
-- Java
-- Java Swing
-- JDBC
-- MySQL
-- IntelliJ IDEA / VS Code
+## 🖥️ Screenshots
 
----
+### 1. Dashboard
+![Dashboard](./screenshots/Dashboard.png)
 
-## Project Structure
+### 2. Inventory
+![Inventory](./screenshots/Inventory.png)
 
+### 3. Add Software
+![Add Software](./screenshots/addSoftware.png)
+
+### 4. Device View
+![Device View](./screenshots/device.png)
+
+### 5. Version History
+![Version History](./screenshots/version.png)
+
+### 6. Activity Logs
+![Activity Logs](./screenshots/logs.png)
+
+### 7. Export CSV
+![Export](./screenshots/export.png)
+
+## ❗ Problem
+Keeping track of what software is installed on which machine, and which version, usually ends up in scattered spreadsheets or nowhere at all. This app keeps every installation in one database, with search, version history, and an activity trail.
+
+## 📱 Features
+- **Authentication:** login and registration
+- **Inventory management:** add, update, delete, and search software in real time
+- **Device-wise view:** filter software by individual system
+- **Pin and notes:** pin important software and attach developer notes
+- **Version history:** previous details are saved automatically on every update
+- **Activity logs:** login, logout, and software add, update, and delete events
+- **Dashboard analytics:** total packages, package types, registered systems, pinned and recent software, category breakdown
+- **CSV export:** export the full inventory for reports or backup
+
+## 🧠 How It Works
+1. Register and log in.
+2. Add software with its name, version, developer, category, system, install date, and notes.
+3. Browse, search, pin, update, or delete records from the inventory, or filter them by device.
+4. Every update stores the old details in version history, and key actions are written to the activity log.
+5. The dashboard summarizes the inventory, and CSV export saves a copy.
+
+## 🛠️ Tech Stack
+| Layer | Technology |
+|------|-----------|
+| Frontend | Java Swing |
+| Backend | Java, JDBC |
+| Database | MySQL |
+| Deployment | Desktop (runs locally) |
+
+## 🏗️ Architecture
 ```
 src/
-├── Authentication
-├── Dashboard
-├── Inventory
-├── Device View
-├── Version History
-├── Activity Logs
-├── Database
-└── Theme
+├── Authentication/    # Login and registration
+├── Dashboard/         # Overview and analytics
+├── Inventory/         # Software records and search
+├── Device View/       # Per-system software view
+├── Version History/   # Update history
+├── Activity Logs/     # User activity tracking
+├── Database/          # JDBC connection
+└── Theme/             # UI styling
 ```
 
----
+MySQL tables: `users`, `software`, `activity_logs`, `update_history`.
 
-## Dashboard
+## 🚀 Getting Started
 
-Displays a quick overview of the inventory including:
+### Prerequisites
+- JDK 8+
+- MySQL
+- IntelliJ IDEA or VS Code
 
-- Total Installed Packages
-- Package Types
-- Registered Systems
-- Pinned Packages
-- Recently Added Software
-- Category Breakdown
-
-![Dashboard](screenshots/Dashboard.png)
-
----
-
-## Inventory
-
-Manage software records with:
-
-- Search
-- Update
-- Delete
-- Pin Software
-- Double-click Details
-- Export CSV
-
-![Inventory](screenshots/Inventory.png)
-
----
-
-## Add Software
-
-Add new software records with details including:
-
-- Software Name
-- Version
-- Developer
-- Category
-- System
-- Install Date
-- Developer Notes
-
-![Add Software](screenshots/addSoftware.png)
-
----
-
-## Device View
-
-Filter and view software installed on individual systems using a device selector.
-
-![Device View](screenshots/device.png)
-
----
-
-## Version History
-
-Automatically stores previous software information whenever an update is performed.
-
-![Version History](screenshots/version.png)
-
----
-
-## Activity Logs
-
-Tracks important user activities including:
-
-- Login
-- Logout
-- Software Added
-- Software Updated
-- Software Deleted
-
-![Activity Logs](screenshots/logs.png)
-
----
-
-## Export CSV
-
-Export the complete software inventory for reporting or backup.
-
-![Export](screenshots/export.png)
-
----
-
-## Database
-
-The project uses MySQL with the following primary tables:
-
-- `users`
-- `software`
-- `activity_logs`
-- `update_history`
-
----
-
-## How to Run
-
-1. Clone the repository
-
+### Setup
 ```bash
 git clone https://github.com/raahu1l/Software-installation-manager.git
+cd Software-installation-manager
+```
+1. Import the project into your Java IDE.
+2. Create a MySQL database and import the schema:
+```bash
+mysql -u root -p <database_name> < finalManager.sql
+```
+3. Update the database credentials (see below).
+4. Run the application.
+
+### Database Configuration
+Update the credentials in the connection class inside `Database/`:
+```java
+private static final String URL = "jdbc:mysql://localhost:3306/<database_name>";
+private static final String USER = "root";
+private static final String PASSWORD = "your_password";
 ```
 
-2. Import the project into your Java IDE.
-
-3. Create the MySQL database.
-
-4. Import:
-
-```
-finalManager.sql
-```
-
-5. Update database credentials in the connection class if required.
-
-6. Run the application.
+## 📄 License
+MIT
 
 ---
 
-## Future Improvements
-
-- PDF Export
-- Automatic Software Detection
-- Multi-user Roles
-- Backup & Restore
-- Dark Theme
-
----
-
-## Author
+## 👨‍💻 Author
 
 **Rahul Walawalkar**
 
-If you found this project useful, consider giving it a ⭐.
+GitHub: [@raahu1l](https://github.com/raahu1l)
+
+Developed with curiosity, continuous learning, and the assistance of AI tools throughout implementation and debugging.
+
+Thanks for stopping by! I hope you enjoy exploring this project as much as I enjoyed building it.
+
+⭐ If you like this project or find it useful, consider giving it a star!
